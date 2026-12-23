@@ -1,8 +1,9 @@
-import { 
-    ChangeEventHandler, 
-    FocusEventHandler, 
+import {
+    ChangeEventHandler,
+    FocusEventHandler,
     KeyboardEventHandler,
-    forwardRef } from "react";
+    forwardRef,
+} from "react";
 
 type Variant = "signin" | "signup" | "main" | "filter" | "code";
 
@@ -19,57 +20,94 @@ type Props = {
     maxLength?: number;
 };
 
-const styles = {
-    signin: "rounded-lg py-1 px-4",
-    signup: "rounded-lg py-1 px-2",
-    main: "rounded-lg py-1 px-2 border-1 border-gray-400",
-    filter: "rounded-4xl py-2 px-6 ring-2 ring-pink-200 border-none focus:ring-2 focus:ring-pink-400",
-    code: "rounded-lg py-2 px-1 text-center",
-} as const;
+const baseStyles = `
+    w-full min-w-0
+    bg-white
+    text-sm text-[#3b2f4a]
+    placeholder:text-[#a49aa8]
+    outline-none
+    transition-colors duration-150
 
-const Input = forwardRef <HTMLInputElement, Props>(
+    read-only:cursor-default
+    read-only:bg-[#f8f3f8]
+    read-only:text-gray-400
+
+    [appearance:textfield]
+    [&::-webkit-outer-spin-button]:appearance-none
+    [&::-webkit-inner-spin-button]:appearance-none
+`;
+
+const borderStyles = `
+    border border-[#dfd5e0]
+    focus:border-[#9875a5]
+    focus:ring-2 focus:ring-[#9875a5]/15
+`;
+
+const styles: Record<Variant, string> = {
+    signin: `
+        h-12 px-4 rounded-lg
+        ${borderStyles}
+    `,
+    signup: `
+        h-11 px-3 rounded-lg
+        ${borderStyles}
+    `,
+    main: `
+        h-10 px-3 rounded-lg
+        ${borderStyles}
+    `,
+    filter: `
+        h-10 px-5 rounded-full
+        border border-pink-200
+        focus:border-pink-400
+        focus:ring-2 focus:ring-pink-200
+    `,
+    code: `
+        h-11 px-2 rounded-lg text-center
+        ${borderStyles}
+    `,
+};
+
+const Input = forwardRef<HTMLInputElement, Props>(
     (
-        { 
-            name, 
-            type, 
-            value, 
-            onChange, 
-            onKeyDown, 
-            onBlur, 
-            placeholder, 
+        {
+            name,
+            type,
+            value,
+            onChange,
+            onKeyDown,
+            onBlur,
+            placeholder,
             readonly,
-             variant, 
-            maxLength 
-        }, 
+            variant,
+            maxLength,
+        },
         ref
     ) => {
+        const isDateField = ["date", "month", "year"].includes(name);
 
         return (
             <input
                 ref={ref}
-                name={name} type={type} value={value}
-                onChange={onChange} onKeyDown={onKeyDown} onBlur={onBlur} 
-                className={`
-                    w-full
-                    text-base ${name === "date" || name === "month" || name === "year" ? "text-center" : ""}
-                    ${styles[variant]}
-                    border-1 border-[#3b2f4a] bg-white
-                    focus:outline-none
-                    focus:ring focus:ring-[#e5c9dd] focus:border-[#e5c9dd]
-                    read-only:pointer-events-none
-                    read-only:cursor-default
-                    read-only:bg-pink-100/70
-                    read-only:text-gray-400
-                    [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none border p-2
-                    lg:text-lg`}
+                name={name}
+                type={type}
+                value={value}
+                onChange={onChange}
+                onKeyDown={onKeyDown}
+                onBlur={onBlur}
                 placeholder={placeholder}
                 readOnly={readonly}
                 autoComplete="off"
                 maxLength={maxLength}
+                className={`
+                    ${baseStyles}
+                    ${styles[variant]}
+                    ${isDateField ? "text-center" : ""}
+                `}
             />
-        )
+        );
     }
-)
+);
 
 Input.displayName = "Input";
 
