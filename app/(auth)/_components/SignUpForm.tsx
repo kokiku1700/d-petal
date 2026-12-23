@@ -209,7 +209,7 @@ export default function SignUpForm ({onSwitch}: Props) {
     };
 
     // 회원 가입 폼에 입력한 값 최종 확인 및 서버에 제출
-    const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         console.log()
         const res = await fetch("/api/sign-up", {
@@ -227,9 +227,8 @@ export default function SignUpForm ({onSwitch}: Props) {
         });
 
         if ( res.ok ) {
-            alert("회원가입이 완료되었습니다. 다시 로그인해주세요.")
-            router.replace("/");
-            router.refresh();
+            alert("회원가입이 완료되었습니다. 다시 로그인해주세요.");
+            window.location.reload();
         };
         
     };
@@ -239,101 +238,185 @@ export default function SignUpForm ({onSwitch}: Props) {
             onSubmit={onSubmit}
             autoComplete="off"
             className="
-                relative w-full min-h-full pb-15
-                flex flex-col justify-center items-center
+                relative w-full h-full
                 overflow-y-auto
                 bg-gradient-to-b from-white to-[#fff6fb]">
-            <span 
-                onClick={onSwitch} 
-                className="
-                    absolute top-10 left-10
-                    cursor-pointer">
-                <Image src={out} alt="뒤로 가기" width={50} />
-            </span>
-            <div 
-                className="
-                    w-[90%] flex flex-col gap-12
-                    pb-10
-                    md:w-[70%]">
-                <h1 className="
-                    text-5xl text-[#3b2f4a] text-center
-                    cursor-default">
-                    Sign Up
-                </h1>
-                <div 
-                className="
-                    flex flex-col gap-5 
-                    md:flex-row lg:flex-col xl:flex-row">
-                    <div className="w-[70%] md:w-[35%] lg:w-[80%]">
-                        <label className="text-lg text-[#3b2f4a] font-semibold">
-                            <span className="text-red-500 mx-1">*</span>
-                            이름
-                        </label>
-                        <Input 
-                            name="name"
-                            type="text" value={name} 
-                            onChange={e => setName(e.target.value)} 
-                            onBlur={() => onBlur("name", name)}
-                            variant="signup"
-                            maxLength={5}/>
-                        <p 
-                            className="
-                                min-h-[1.5rem] ml-1 mt-1 text-red-500 
-                                transition-opacity">
-                            {errorMessage.name}
+            <div className="
+                min-h-full flex flex-col
+                px-6 py-6 sm:px-10">
+                {/* 뒤로 가기 */}
+                <button
+                    type="button"
+                    onClick={onSwitch}
+                    className="
+                        flex items-center gap-2 self-start
+                        text-sm text-[#74667d]
+                        cursor-pointer
+                        hover:text-[#3b2f4a]
+                        transition-colors">
+                    <Image
+                        src={out}
+                        alt="returnLogin"
+                        width={22}/>
+                    로그인으로 돌아가기
+                </button>
+
+                {/* 회원가입 콘텐츠 */}
+                <div className="
+                    w-full max-w-[640px]
+                    mx-auto my-auto py-6
+                    flex flex-col gap-6">
+                    {/* 제목 */}
+                    <header className="text-center mb-2">
+                        <h1 className="
+                            text-3xl font-bold
+                            text-[#3b2f4a]">
+                            회원가입
+                        </h1>
+
+                        <p className="
+                            mt-2 text-sm text-[#938797]">
+                            당신의 일상을 기록할 공간을 만들어 보세요.
                         </p>
-                    </div>
-                    <div className="w-[85%] sm:w-[65%] lg:w-[90%]">
-                        <label className="text-lg text-[#3b2f4a] font-semibold">
-                            <span className="text-red-500 mx-1">*</span>
-                            닉네임
-                        </label>
-                        <div className="flex items-center gap-1">
-                            <div className="flex-[8]">
-                                <Input 
-                                    name="nickname"
-                                    type="text" value={nickname} 
-                                    onChange={e => setNickname(e.target.value)} 
-                                    onBlur={() => onBlur("nickname", nickname)}
-                                    variant="signup"
-                                    maxLength={16}/>
-                            </div>
-                            <div className="flex-[2]">
-                                <Button 
-                                    type="button" object="중복확인" 
-                                    variant="duplication"
-                                    onClick={nicknameCheck} />
-                            </div>
+                    </header>
+
+                    {/* 이름 및 닉네임 */}
+                    <div className="
+                        grid grid-cols-1 gap-4
+                        xl:grid-cols-2">
+                        {/* 이름 */}
+                        <div className="min-w-0">
+                            <label className="
+                                block mb-1.5
+                                text-sm font-semibold
+                                text-[#3b2f4a]">
+                                이름
+                                <span className="ml-1 text-red-500">
+                                    *
+                                </span>
+                            </label>
+
+                            <Input
+                                name="name"
+                                type="text"
+                                value={name}
+                                onChange={e => setName(e.target.value)}
+                                onBlur={() => onBlur("name", name)}
+                                variant="signup"
+                                maxLength={5}/>
+
+                            <p className="
+                                min-h-5 mt-1
+                                text-xs text-red-500">
+                                {errorMessage.name}
+                            </p>
                         </div>
-                        <p 
-                            className={`
-                                min-h-[1.5rem] ml-1 mt-1
-                                ${nicknameStatus === "available" ? "text-green-500" : "text-red-500"}`}>
-                            {errorMessage.nickname}
-                        </p>
+
+                        {/* 닉네임 */}
+                        <div className="min-w-0">
+                            <label className="
+                                block mb-1.5
+                                text-sm font-semibold
+                                text-[#3b2f4a]">
+                                닉네임
+                                <span className="ml-1 text-red-500">
+                                    *
+                                </span>
+                            </label>
+
+                            <div className="flex items-center gap-2">
+                                <div className="flex-1 min-w-0">
+                                    <Input
+                                        name="nickname"
+                                        type="text"
+                                        value={nickname}
+                                        onChange={e =>
+                                            setNickname(e.target.value)
+                                        }
+                                        onBlur={() =>
+                                            onBlur("nickname", nickname)
+                                        }
+                                        variant="signup"
+                                        maxLength={16}/>
+                                </div>
+
+                                <div className="shrink-0">
+                                    <Button
+                                        type="button"
+                                        object="중복확인"
+                                        variant="duplication"
+                                        onClick={nicknameCheck}/>
+                                </div>
+                            </div>
+
+                            <p className={`
+                                min-h-5 mt-1 text-xs
+                                ${nicknameStatus === "available"
+                                    ? "text-green-600"
+                                    : "text-red-500"}`}>
+                                {errorMessage.nickname}
+                            </p>
+                        </div>
                     </div>
-                </div> 
-                <EmailField 
-                    value={email} 
-                    onChange={setEmail} onClick={emailCheck} 
-                    status={emailStatus} message={errorMessage.email} />
-                <PasswordField 
-                    password={password} passwordCheck={passwordCheck}
-                    onChangePw={setPassword} 
-                    onChangePwCheck={setPasswordCheck} 
-                    onBlurPw={() => onBlur("password", password)} 
-                    onBlurPwCheck={() => onBlur("passwordCheck", passwordCheck)}
-                    errMsgPw={errorMessage.password}
-                    errMsgPwCheck={errorMessage.passwordCheck}
-                    passwordStatus={passwordStatus}
-                    passwordCheckStatus={passwordCheckStatus} />
-                <BirthAndGenderField
-                    birthValue={birth} onChangeBirth={setBirth}
-                    genderValue={gender} onChangeGender={setGender} />
-            </div>
-            <div className="w-[70%] absolute bottom-10">
-                <Button type="submit" object="회원가입" variant="submit" />
+
+                    {/* 이메일 */}
+                    <EmailField
+                        value={email}
+                        onChange={setEmail}
+                        onClick={emailCheck}
+                        status={emailStatus}
+                        message={errorMessage.email}/>
+
+                    {/* 비밀번호 */}
+                    <PasswordField
+                        password={password}
+                        passwordCheck={passwordCheck}
+                        onChangePw={setPassword}
+                        onChangePwCheck={setPasswordCheck}
+                        onBlurPw={() =>
+                            onBlur("password", password)
+                        }
+                        onBlurPwCheck={() =>
+                            onBlur("passwordCheck", passwordCheck)
+                        }
+                        errMsgPw={errorMessage.password}
+                        errMsgPwCheck={errorMessage.passwordCheck}
+                        passwordStatus={passwordStatus}
+                        passwordCheckStatus={passwordCheckStatus}/>
+
+                    {/* 생년월일 및 성별 */}
+                    <BirthAndGenderField
+                        birthValue={birth}
+                        onChangeBirth={setBirth}
+                        genderValue={gender}
+                        onChangeGender={setGender}/>
+
+                    {/* 회원가입 버튼 */}
+                    <div className="w-full mt-2">
+                        <Button
+                            type="submit"
+                            object="회원가입"
+                            variant="submit"/>
+                    </div>
+
+                    {/* 로그인 이동 */}
+                    <p className="
+                        text-center text-sm text-gray-500">
+                        이미 계정이 있으신가요?
+                        <button
+                            type="button"
+                            onClick={onSwitch}
+                            className="
+                                ml-2 font-semibold
+                                text-[#9875a5]
+                                hover:underline
+                                cursor-pointer
+                            ">
+                            로그인
+                        </button>
+                    </p>
+                </div>
             </div>
         </form>
-    )
+    );
 }

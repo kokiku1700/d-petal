@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Input from "@/components/Input";
 import { Dispatch, SetStateAction } from "react";
@@ -16,54 +16,85 @@ type Props = {
     passwordCheckStatus: string;
 };
 
-export default function PasswordField ({ 
-    password, passwordCheck, 
-    onChangePw, onChangePwCheck, onBlurPw, onBlurPwCheck, 
-    errMsgPw, errMsgPwCheck, passwordStatus, passwordCheckStatus }: Props) { 
-
+export default function PasswordField({
+    password,
+    passwordCheck,
+    onChangePw,
+    onChangePwCheck,
+    onBlurPw,
+    onBlurPwCheck,
+    errMsgPw,
+    errMsgPwCheck,
+    passwordStatus,
+    passwordCheckStatus,
+}: Props) {
     return (
-        <div 
-            className="
-                w-[80%] flex flex-col gap-5
-                md:w-full md:flex-row
-                lg:w-full lg:flex-col
-                xl:flex-row">
-            <div className="w-full">
-                <label className="text-lg text-[#3b2f4a] font-semibold">
-                    <span className="text-red-500 mx-1">*</span>
-                    비밀번호
-                </label>
-                <Input 
-                    name="password"
-                    type="password" value={password} 
-                    onChange={e => onChangePw(e.target.value)} 
-                    onBlur={onBlurPw}
-                    variant="signup"
-                    maxLength={16}/>
-                <p className={`
-                    min-h-[1.5rem] ml-1 mt-1
-                    ${passwordStatus === "available" ? "text-green-500" : "text-red-500"}`}>
-                    {errMsgPw}
-                </p>
-            </div>
-            <div className="w-full">
-                <label className="text-lg text-[#3b2f4a] font-semibold">
-                    <span className="text-red-500 mx-1">*</span>
-                    비밀번호 확인
-                </label>
-                <Input 
-                    name="password"
-                    type="password" value={passwordCheck} 
-                    onChange={e => onChangePwCheck(e.target.value)} 
-                    onBlur={onBlurPwCheck}
-                    variant="signup"
-                    maxLength={16}/>
-                <p className={`
-                    min-h-[1.5rem] ml-1 mt-1
-                    ${passwordCheckStatus === "available" ? "text-green-500" : "text-red-500"}`}>
-                    {errMsgPwCheck}
-                </p>
+        <div className="@container w-full min-w-0">
+            <div className="
+                grid grid-cols-1 gap-4
+                @min-[480px]:grid-cols-2">
+                {/* 비밀번호 */}
+                <div className="min-w-0">
+                    <label className="
+                        block mb-1.5
+                        text-sm font-semibold text-[#3b2f4a]">
+                        비밀번호
+                        <span className="ml-1 text-red-500">*</span>
+                    </label>
+
+                    <Input
+                        name="password"
+                        type="password"
+                        value={password}
+                        onChange={e => onChangePw(e.target.value)}
+                        onBlur={onBlurPw}
+                        placeholder="비밀번호를 입력해주세요."
+                        variant="signup"
+                        maxLength={16}/>
+
+                    <p
+                        aria-live="polite"
+                        className={`
+                            min-h-5 mt-1 text-xs
+                            ${passwordStatus === "available"
+                                ? "text-green-600"
+                                : "text-red-500"}
+                        `}>
+                        {errMsgPw}
+                    </p>
+                </div>
+
+                {/* 비밀번호 확인 */}
+                <div className="min-w-0">
+                    <label className="
+                        block mb-1.5
+                        text-sm font-semibold text-[#3b2f4a]">
+                        비밀번호 확인
+                        <span className="ml-1 text-red-500">*</span>
+                    </label>
+
+                    <Input
+                        name="passwordCheck"
+                        type="password"
+                        value={passwordCheck}
+                        onChange={e => onChangePwCheck(e.target.value)}
+                        onBlur={onBlurPwCheck}
+                        placeholder="비밀번호를 다시 입력해주세요."
+                        variant="signup"
+                        maxLength={16}/>
+
+                    <p
+                        aria-live="polite"
+                        className={`
+                            min-h-5 mt-1 text-xs
+                            ${passwordCheckStatus === "available"
+                                ? "text-green-600"
+                                : "text-red-500"}
+                        `}>
+                        {errMsgPwCheck}
+                    </p>
+                </div>
             </div>
         </div>
-    )
+    );
 }

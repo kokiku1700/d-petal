@@ -75,62 +75,99 @@ export default function EmailField ({value, onChange, onClick, status, message}:
     const domainReadOnly = domainOption !== CUSTOM;
 
     return (
-        <div className="w-full">
-            <label className="text-lg text-[#3b2f4a] font-semibold">
-                <span className="text-red-500 mx-1">*</span>
+        <div className="@container w-full min-w-0">
+            <label className="
+                block mb-1.5
+                text-sm font-semibold text-[#3b2f4a]">
                 이메일
+                <span className="ml-1 text-red-500">*</span>
             </label>
-            <div 
-                className="
-                    flex flex-col items-center gap-1 
-                    md:flex-row lg:flex-col xl:flex-row">
-                <div className="flex flex-[8] items-center gap-1">
-                    <Input 
-                        name="id"
-                        type="text"
-                        value={id}
-                        onChange={e => setId(e.target.value)}
-                        variant="signup"
-                        maxLength={20}/>
 
-                    <span className="text-gray-400">@</span>
+            <div className="
+                grid grid-cols-1 gap-2
+                @min-[560px]:grid-cols-[minmax(0,1fr)_auto_auto]
+                items-center">
+                {/* 이메일 아이디 및 도메인 */}
+                <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex-1 min-w-0">
+                        <Input
+                            name="id"
+                            type="text"
+                            value={id}
+                            onChange={e => setId(e.target.value)}
+                            placeholder="이메일 아이디"
+                            variant="signup"
+                            maxLength={20}/>
+                    </div>
 
-                    <Input
-                        name="domain"
-                        type="text"
-                        value={domain}
-                        onChange={e => setDomain(e.target.value)}
-                        readonly={domainReadOnly}
-                        variant="signup"
-                        maxLength={99}/>
-                    
-                    <select 
+                    <span className="shrink-0 text-sm text-gray-400">
+                        @
+                    </span>
+
+                    <div className="flex-1 min-w-0">
+                        <Input
+                            name="domain"
+                            type="text"
+                            value={domain}
+                            onChange={e => setDomain(e.target.value)}
+                            readonly={domainReadOnly}
+                            placeholder="도메인"
+                            variant="signup"
+                            maxLength={99}
+                        />
+                    </div>
+                </div>
+
+                {/* 도메인 선택 및 중복 확인 */}
+                <div className="
+                    grid grid-cols-2 gap-2
+                    @min-[560px]:contents">
+                    <select
                         value={domainOption}
-                        onChange={e => setDomainOption(e.target.value as DomainOption)}
+                        onChange={e =>
+                            setDomainOption(e.target.value as DomainOption)
+                        }
+                        aria-label="이메일 도메인 선택"
                         className="
-                            py-1 px-2 
-                            text-lg
-                            border rounded-lg 
-                            focus:ring
-                            focus:ring-[#e5c9dd]
-                            focus:border-[#e5c9dd]">
+                            w-full min-w-0 h-11 px-3
+                            rounded-lg
+                            border border-[#dfd5e0]
+                            bg-white
+                            text-sm text-[#3b2f4a]
+                            cursor-pointer
+                            outline-none
+                            transition-colors duration-150
+                            focus:border-[#9875a5]
+                            focus:ring-2 focus:ring-[#9875a5]/15
+                            @min-[560px]:w-32">
                         <option value={CUSTOM}>직접입력</option>
-                        {PRESET_DOMAINS.map(d => (
-                            <option key={d} value={d} className="focus:bg-gray-200">{d}</option>
+
+                        {PRESET_DOMAINS.map(domain => (
+                            <option key={domain} value={domain}>
+                                {domain}
+                            </option>
                         ))}
                     </select>
-                </div>
-                <div className="flex-[2] w-[70%]">
-                    <Button type="button" object="중복확인" variant="duplication" onClick={onClick} />
+
+                    <Button
+                        type="button"
+                        object="중복확인"
+                        variant="duplication"
+                        onClick={onClick}/>
                 </div>
             </div>
+
+            {/* 유효성 검사 메시지 */}
             <p
+                aria-live="polite"
                 className={`
-                    min-h-[1.5rem] ml-1 mt-1
-                    transition-opacity
-                    ${status === "available" ? "text-green-500" : "text-red-500"}`}>
+                    min-h-5 mt-1 text-xs
+                    ${status === "available"
+                        ? "text-green-600"
+                        : "text-red-500"}
+                `}>
                 {message}
             </p>
         </div>
-    )
+    );
 };

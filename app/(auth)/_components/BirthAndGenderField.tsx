@@ -94,61 +94,117 @@ export default function BirthAndGenderField ({ birthValue, onChangeBirth, gender
     };
 
     return (
-        <div 
-            className="
-                w-full flex flex-col gap-5
-                xl:flex-row">
-            <div className="w-[70%]">
-                <label className="text-lg text-[#3b2f4a] font-semibold">
-                    <span className="text-red-500 mx-1">*</span>
-                    생년월일
-                </label>
-                <div className="flex w-full items-center gap-3">
-                    <Input 
-                        name="year"
-                        type="number" value={yyyymmdd.year} 
-                        onChange={onChangeMaxMin} 
-                        onBlur={onBlur}
-                        variant="signup"
-                        placeholder={new Date().getFullYear().toString()} />
-                    <span className="text-gray-400">/</span>
-                    <Input 
-                        name="month"
-                        type="number" value={yyyymmdd.month} 
-                        onChange={onChangeMaxMin}  
-                        onBlur={onBlur}
-                        variant="signup"
-                        placeholder={(new Date().getMonth() + 1).toString()} />
-                    <span className="text-gray-400">/</span>
-                    <Input 
-                        name="date"
-                        type="number" value={yyyymmdd.date} 
-                        onChange={onChangeMaxMin} 
-                        onBlur={onBlur}
-                        variant="signup"
-                        placeholder={new Date().getDate().toString()} />
+        <div className="@container w-full min-w-0">
+            <div className="
+                grid grid-cols-1 gap-4
+                @min-[480px]:grid-cols-[3fr_2fr]">
+                {/* 생년월일 */}
+                <div className="min-w-0">
+                    <label className="
+                        block mb-1.5
+                        text-sm font-semibold text-[#3b2f4a]">
+                        생년월일
+                        <span className="ml-1 text-red-500">*</span>
+                    </label>
+
+                    <div className="flex items-center gap-2">
+                        {/* 연도 */}
+                        <div className="flex-[1.4] min-w-0">
+                            <Input
+                                name="year"
+                                type="number"
+                                value={yyyymmdd.year}
+                                onChange={onChangeMaxMin}
+                                onBlur={onBlur}
+                                variant="signup"
+                                placeholder="YYYY"/>
+                        </div>
+
+                        <span className="shrink-0 text-sm text-gray-400">
+                            /
+                        </span>
+
+                        {/* 월 */}
+                        <div className="flex-1 min-w-0">
+                            <Input
+                                name="month"
+                                type="number"
+                                value={yyyymmdd.month}
+                                onChange={onChangeMaxMin}
+                                onBlur={onBlur}
+                                variant="signup"
+                                placeholder="MM"/>
+                        </div>
+
+                        <span className="shrink-0 text-sm text-gray-400">
+                            /
+                        </span>
+
+                        {/* 일 */}
+                        <div className="flex-1 min-w-0">
+                            <Input
+                                name="date"
+                                type="number"
+                                value={yyyymmdd.date}
+                                onChange={onChangeMaxMin}
+                                onBlur={onBlur}
+                                variant="signup"
+                                placeholder="DD"/>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div className="w-full">
-                <label className="mx-1 text-lg text-[#3b2f4a] font-semibold">
-                    성별
-                </label>
-                <div className="flex gap-2">
-                    <span 
-                        onClick={() => onClickChangeGender("남")} 
-                        className={`
-                            py-2 px-4 border-none rounded-xl cursor-pointer
-                            ${genderValue === "남" ? "bg-[#f3dff0]" : "bg-white hover:bg-[#f3dff0]/30"}`}>
-                        남
-                    </span>
-                    <span
-                        onClick={() => onClickChangeGender("여")} 
-                        className={`
-                            py-2 px-4 border-none rounded-xl cursor-pointer
-                            ${genderValue === "여" ? "bg-[#f3dff0]" : "bg-white hover:bg-[#f3dff0]/30"}`}>
-                        여
-                    </span>
-                </div>
+
+                {/* 성별 */}
+                <fieldset className="min-w-0">
+                    <legend className="
+                        mb-1.5
+                        text-sm font-semibold text-[#3b2f4a]">
+                        성별
+                    </legend>
+
+                    <div className="grid grid-cols-2 gap-2">
+                        {(["남", "여"] as const).map(gender => {
+                            const isSelected = genderValue === gender;
+
+                            return (
+                                <button
+                                    key={gender}
+                                    type="button"
+                                    aria-pressed={isSelected}
+                                    onClick={() =>
+                                        onClickChangeGender(gender)
+                                    }
+                                    className={`
+                                        w-full h-11
+                                        rounded-lg border
+                                        text-sm font-medium
+                                        cursor-pointer
+                                        transition-colors duration-150
+
+                                        focus-visible:outline-2
+                                        focus-visible:outline-offset-2
+                                        focus-visible:outline-[#9875a5]
+
+                                        ${isSelected
+                                            ? `
+                                                border-[#9875a5]
+                                                bg-[#f0e3ef]
+                                                text-[#69516c]
+                                            `
+                                            : `
+                                                border-[#dfd5e0]
+                                                bg-white
+                                                text-[#3b2f4a]
+                                                hover:bg-[#f8f3f8]
+                                            `
+                                        }
+                                    `}>
+                                    {gender === "남" ? "남성" : "여성"}
+                                </button>
+                            );
+                        })}
+                    </div>
+                </fieldset>
             </div>
         </div>
     );
